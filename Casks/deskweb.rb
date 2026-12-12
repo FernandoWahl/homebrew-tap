@@ -12,15 +12,14 @@ cask "deskweb" do
     strategy :github_latest
   end
 
-  depends_on macos: ">= :ventura"
+  depends_on macos: :ventura
 
   app "DeskWeb.app"
 
   # O app é assinado só localmente (sem notarização): tira a quarentena
   # para não precisar do "Abrir Mesmo Assim" em Privacidade e Segurança.
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-dr", "com.apple.quarantine", "#{appdir}/DeskWeb.app"]
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "DeskWeb.app"], base: :appdir
   end
 
   uninstall quit: "me.fwahl.deskweb"
