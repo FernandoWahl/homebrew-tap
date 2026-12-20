@@ -1,6 +1,6 @@
 cask "deskweb" do
-  version "0.31.3"
-  sha256 "9aa80cf1fcede72a3e923abafcbeba8937e9435f501eaece001b7ce6c331400c"
+  version "0.31.4"
+  sha256 "3e43ac26bba3bb64ac5407f4d047af0f1de6ef24d426ae953449eca5e951f21e"
 
   url "https://github.com/FernandoWahl/deskweb/releases/download/v#{version}/DeskWeb-#{version}.dmg"
   name "DeskWeb"
